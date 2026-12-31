@@ -40,7 +40,7 @@ class MainActivity : Activity() {
             val service = Intent(this, ScreenStreamService::class.java).apply { putExtra("resultCode", resultCode); putExtra("data", data) }
             if (Build.VERSION.SDK_INT >= 26) startForegroundService(service) else startService(service)
             val ip = LanAddress.get()
-            status.text = "البث يعمل\\nافتح من جهاز على نفس Wi-Fi:\\nhttp://$ip:8080"
+            status.text = "البث يعمل\nافتح من جهاز على نفس Wi-Fi:\nhttp://$ip:8080"
             Toast.makeText(this, "وافق على مشاركة الشاشة للبدء", Toast.LENGTH_LONG).show()
         }
     }
