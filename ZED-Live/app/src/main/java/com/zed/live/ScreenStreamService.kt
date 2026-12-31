@@ -85,7 +85,7 @@ class ScreenStreamService : Service() {
                         while (pos >= bytes.size) {
                             var jpeg = frame.get()
                             while (jpeg == null) { Thread.sleep(100); jpeg = frame.get() }
-                            bytes = ("--$boundary\\r\\nContent-Type: image/jpeg\\r\\nContent-Length: ${jpeg.size}\\r\\n\\r\\n").toByteArray() + jpeg + "\\r\\n".toByteArray()
+                            bytes = ("--$boundary\r\\nContent-Type: image/jpeg\r\\nContent-Length: ${jpeg.size}\r\\n\r\\n").toByteArray() + jpeg + "\r\\n".toByteArray()
                             pos = 0
                         }
                         return bytes[pos++].toInt() and 255
