@@ -34,10 +34,10 @@ class ScreenStreamService : Service() {
             .setContentText("بث الشاشة يعمل على الشبكة المحلية").setSmallIcon(android.R.drawable.presence_video_online).setOngoing(true).build()
         if (Build.VERSION.SDK_INT >= 29) startForeground(7, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION) else startForeground(7, notification)
 
-        val data: Intent? = if (Build.VERSION.SDK_INT >= 33) intent?.getParcelableExtra("data", Intent::class.java)
-            else @Suppress("DEPRECATION") intent?.getParcelableExtra("data")
+        @Suppress("DEPRECATION")
+        val data: Intent? = if (Build.VERSION.SDK_INT >= 33) intent?.getParcelableExtra("data", Intent::class.java) else intent?.getParcelableExtra<Intent>("data")
         if (data == null) { stopSelf(); return START_NOT_STICKY }
-        val code = intent.getIntExtra("resultCode", Activity.RESULT_CANCELED)
+        val code = intent?.getIntExtra("resultCode", Activity.RESULT_CANCELED) ?: Activity.RESULT_CANCELED
         val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         val p = manager.getMediaProjection(code, data) ?: run { stopSelf(); return START_NOT_STICKY }
         projection = p
